@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="content-security-policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' https:; connect-src 'self'; frame-src 'none'; form-action 'self' https://sendfox.com; base-uri 'none'">
+<title>Writing samples · Sara Küpfer</title>
+<link rel="canonical" href="https://sarakuepfer.github.io/writing.html">
+<meta property="og:title" content="Writing samples · Sara Küpfer">
+<meta property="og:url" content="https://sarakuepfer.github.io/writing.html">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="claude:search" content="A writing samples page for a writer and educator: articles grouped by type (longreads, interviews, how-to guides and more) as cards with a short summary, each linking to its own page. Warm sand and ink blue design. A portfolio or article archive.">
+<link href="fonts/google-f394328c.css" rel="stylesheet">
+<style>
+/* Sara Küpfer · Landing page · Design system: Open Page (Sand & Ink Blue)
+   Titles: Fraunces · Text: Work Sans · Radius: buttons 999px, cards 20px · Spacing 12 / 32 / 96
+   Mobile first: one column, wider layouts from 720px and 1000px */
+:root{
+  --background:#F8F4EE; --surface:#F1EADF; --border:#D9CBB6; --text:#262320;
+  --muted:#5F5347; --primary:#2D4A6B; --accent:#7E6140; --neutral:#2D4A6B;
+  --font-title:Fraunces, Georgia, serif; --font-text:"Work Sans", system-ui, sans-serif;
+  --radius-button:999px; --radius-card:20px;
+  --space-s:12px; --space-m:32px; --space-l:96px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--background);color:var(--text);font:17px/1.65 var(--font-text);overflow-x:clip}
+a{color:var(--primary)}
+h1,h2,h3,h4{font-family:var(--font-title);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:600 16px/1 var(--font-text);text-decoration:none;padding:16px 30px;border-radius:var(--radius-button)}
+.btn-primary{background:var(--primary);color:var(--background)}
+.btn-accent{background:var(--accent);color:var(--background)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+section{padding:64px 0}
+.eyebrow{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:var(--space-s)}
+h2{font-size:clamp(32px,7vw,50px)}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-card);color:var(--muted);font-size:14px;aspect-ratio:4/3;width:100%}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--background);border-bottom:1px solid var(--border)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:12px;padding-bottom:4px}
+.logo{font:italic 400 34px/1 var(--font-title);color:var(--primary);text-decoration:none;padding:8px 0}
+nav{width:100%;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav ul{list-style:none;display:flex;gap:4px 20px;margin:0;padding:0 0 8px;white-space:nowrap}
+nav a{display:inline-block;color:var(--text);text-decoration:none;font-size:15px;padding:10px 0;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:var(--primary)}
+@media (min-width:1000px){
+  header .wrap{flex-wrap:nowrap;padding-bottom:12px}
+  nav{width:auto}
+  nav ul{padding:0}
+}
+
+.page-head{padding:64px 0 32px}
+.page-head h1{font-size:clamp(40px,9vw,80px)}
+.page-head p{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:34em;margin-top:20px}
+.crumb{font-size:15px;margin-bottom:24px;display:inline-block}
+.pill{display:inline-block;font-size:13px;font-weight:500;color:var(--primary);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-button);padding:6px 14px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--muted)}
+.samples{list-style:none;margin:0;padding:0 0 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:14px;height:100%;background:var(--background);border:1px solid var(--border);border-radius:var(--radius-card);padding:28px 24px;text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.card h2{font-size:24px;line-height:1.15}
+.card p{color:var(--muted);font-size:16px;flex-grow:1}
+.card .more{color:var(--primary);font-weight:600;font-size:15px}
+.card.featured{background:var(--surface)}
+@media (min-width:900px){.samples li:first-child{grid-column:span 2}.samples li:first-child .card h2{font-size:34px}}
+.sample{padding:0 0 96px}
+.sample .body{display:grid;gap:24px;max-width:44em}
+.sample .summary{font-size:clamp(19px,2.6vw,22px);line-height:1.55}
+.sample .note{font-size:15px;color:var(--muted);border-top:1px solid var(--border);padding-top:20px}
+.pager{display:grid;gap:12px;margin-top:64px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pager a{display:block;border:1px solid var(--border);border-radius:var(--radius-card);padding:20px 24px;text-decoration:none;color:var(--text)}
+.pager a:hover{border-color:var(--primary)}
+.pager small{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.pager span{font-family:var(--font-title);font-size:20px;line-height:1.2}
+
+nav a[aria-current=page]{border-bottom-color:var(--primary)}
+footer{background:var(--neutral);color:var(--surface);padding:var(--space-m) 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-s) var(--space-m);justify-content:space-between;align-items:center}
+footer .name{font:italic 400 22px/1.2 var(--font-title);color:var(--background)}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0}
+footer a{color:var(--background);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .li{display:inline-flex;padding:6px;color:var(--background)}
+footer .li:hover{opacity:.8}
+
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0}
+.chips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius-button);text-decoration:none;color:var(--text);font-size:15px;background:var(--background)}
+.chips a:hover{border-color:var(--primary)}
+.chips span,.count{font-size:13px;color:var(--muted);font-family:var(--font-text)}
+.cat{padding:48px 0}
+.cat:nth-of-type(even){background:var(--surface)}
+.cat:nth-of-type(even) .card{background:var(--background)}
+.cat h2{font-size:clamp(28px,5vw,40px);margin-bottom:24px}
+.cat .samples{padding:0}
+.card h3{font-size:21px;line-height:1.2}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html#hero">Sara Küpfer</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#guide">About me</a></li>
+        <li><a href="writing.html" aria-current="page">Writing samples</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Writing samples</h1>
+    <p>127 longreads, interviews, guides and reading lists I wrote for the getAbstract Journal between 2020 and 2024, from leadership and learning to the science of stress.</p>
+    <ul class="chips"><li><a href="#longreads">Longreads <span>46</span></a></li><li><a href="#interviews">Interviews <span>29</span></a></li><li><a href="#how-to-guides">How-to Guides <span>17</span></a></li><li><a href="#classic-advice">Classic Advice <span>10</span></a></li><li><a href="#author-profiles">Author Profiles <span>6</span></a></li><li><a href="#reading-lists">Reading Lists <span>11</span></a></li><li><a href="#event-recaps">Event Recaps <span>8</span></a></li></ul>
+  </div>
+</section>
+<section class="cat" id="longreads">
+  <div class="wrap">
+    <h2>Longreads <span class="count">46</span></h2>
+    <ul class="samples">
+      <li><a class="card" href="samples/critical-thinking-in-practice.html">
+        <h3>Critical Thinking in Practice</h3>
+        <p>How critical thinking skills, from intellectual empathy to intellectual courage, help people find their way in a complex, fast-changing workplace. Built on 28 getAbstract summaries.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/in-defense-of-slow.html">
+        <h3>In Defense of Slow</h3>
+        <p>An invitation to bring more slowness into life, and what it gives back when you do.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/find-what-makes-you-human.html">
+        <h3>Find What Makes You Human</h3>
+        <p>A reflection on how to stay relevant in the age of ChatGPT.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/employee-financial-well-being-also-a-leaders-business.html">
+        <h3>Employee Financial Well-Being: Also a Leader’s Business</h3>
+        <p>Why investing time and resources in employees&#x27; financial well-being pays off.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/supply-chain-whats-in-store.html">
+        <h3>Supply Chain: What’s in Store?</h3>
+        <p>Why supply chains won&#x27;t go back to normal after the pandemic, and how new technology is driving the change.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/you-and-your-money.html">
+        <h3>You and Your Money</h3>
+        <p>How do you feel about money, and what does that do to your financial decisions?</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/there-is-more-to-light-than-meets-the-eye.html">
+        <h3>There Is More to Light Than Meets the Eye</h3>
+        <p>Why light matters far more to health and well-being than most of us think.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/leadership-lessons-from-santa.html">
+        <h3>Leadership Lessons from Santa</h3>
+        <p>What Santa&#x27;s delivery record teaches about meeting expectations.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/dopamine-the-good-the-bad-and-the-useful.html">
+        <h3>Dopamine: the Good, the Bad and the Useful</h3>
+        <p>What the much-hyped brain chemical really does, and which habits keep it in balance so you stay healthy and motivated.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/improve-company-culture-by-instilling-a-learning-mindset.html">
+        <h3>Improve Company Culture by Instilling a Learning Mindset</h3>
+        <p>How workplace learning makes a workforce better informed and better connected.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/twenty-three-minutes.html">
+        <h3>Twenty-Three Minutes</h3>
+        <p>How to deal with the interruptions that break up the workday.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-future-is-hybrid.html">
+        <h3>The Future Is Hybrid</h3>
+        <p>Why hybrid office arrangements are here to stay.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/make-me-rich.html">
+        <h3>Make Me Rich!</h3>
+        <p>Why humans make poor investors, and whether robots do any better.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/sidestep-new-years-resolutions-and-create-lasting-change.html">
+        <h3>Sidestep New Year’s Resolutions – and Create Lasting Change</h3>
+        <p>Different ways to approach goals and habits.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/winning-workplace-2022-flexible-digital-humane.html">
+        <h3>Winning Workplace 2022: Flexible, Digital, Humane</h3>
+        <p>Where to focus for business success in the year ahead.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/well-being-is-about-more-than-an-apple-a-day.html">
+        <h3>Well-Being Is About More than “An Apple a Day”</h3>
+        <p>Why well-being also means managing time, energy and emotions.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/making-sense-of-agile.html">
+        <h3>Making Sense of Agile</h3>
+        <p>A closer look at the overused buzzword agile, and why psychological safety comes first.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/wheres-my-stuff.html">
+        <h3>Where’s My Stuff?</h3>
+        <p>Why shortages and rising costs are hitting everyday goods and services.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/robots-need-bias-awareness-training-too.html">
+        <h3>Robots Need Bias Awareness Training, Too</h3>
+        <p>How algorithms inherit the biases of the people who build them.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/reading-boosts-your-performance-seriously.html">
+        <h3>Reading Boosts Your Performance. Seriously.</h3>
+        <p>Why reading gives you far more than knowledge.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/people-will-only-leave-their-comfort-zone-from-a-safe-place.html">
+        <h3>People Will Only Leave Their Comfort Zone from a Safe Place</h3>
+        <p>Why teams need psychological safety before they pitch ideas and challenge the status quo.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/lessons-from-space.html">
+        <h3>Lessons from Space</h3>
+        <p>What astronauts teach about returning smoothly after a year of disruption.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/why-invest-in-ongoing-employee-development.html">
+        <h3>Why Invest in Ongoing Employee Development?</h3>
+        <p>What to consider when setting up an L&amp;D department or choosing a learning platform.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-case-for-analog-skills-in-a-digital-age.html">
+        <h3>The Case for Analog Skills in a Digital Age</h3>
+        <p>Skills that technology can&#x27;t replace, and why growing up digital can get in their way.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/challenging-obstacles.html">
+        <h3>Challenging Obstacles</h3>
+        <p>A reminder that women still face obstacles worth challenging.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/education-now-also-a-companys-business.html">
+        <h3>Education: Now Also a Company’s Business</h3>
+        <p>Why employers and universities need to work together to prepare graduates.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/education-disrupted.html">
+        <h3>Education Disrupted</h3>
+        <p>How the pandemic upended children&#x27;s schooling, and what comes next.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/job-crafting-a-skill-for-the-future.html">
+        <h3>Job Crafting: A Skill for the Future</h3>
+        <p>Why a 20-year-old idea matters more for career success today than ever.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/job-crafting-take-charge.html">
+        <h3>Job Crafting: Take Charge</h3>
+        <p>How shaping your own job improves your well-being, and why the pandemic made it more relevant.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/pandemic-fans-the-flames-of-burnout-its-time-to-take-action.html">
+        <h3>Pandemic Fans the Flames of Burnout: It’s Time to Take Action</h3>
+        <p>Why pandemic burnout is real, even in comfortable work-from-home jobs.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/covid-19-vaccine-whats-next.html">
+        <h3>COVID-19 Vaccine: What’s Next?</h3>
+        <p>What the fast-moving vaccine developments mean for readers.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-top-skill-remote-workers-need.html">
+        <h3>The Top Skill Remote Workers Need</h3>
+        <p>Why writing is the key skill for remote work.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/in-defense-of-the-office.html">
+        <h3>In Defense of the Office</h3>
+        <p>Remote work is normal now, but the office debate isn&#x27;t settled.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/keep-it-simple.html">
+        <h3>Keep It Simple</h3>
+        <p>Why simplicity is the best way to succeed in a complex world.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/bullying-destroys-trust.html">
+        <h3>“Bullying Destroys Trust”</h3>
+        <p>How to recognize bullies, and what to do as a witness or a target.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/leading-for-well-being.html">
+        <h3>Leading for Well-Being</h3>
+        <p>How leaders help employees thrive, from exercise programs to a values-based culture.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/looking-beyond-the-water-cooler.html">
+        <h3>Looking Beyond the Water Cooler</h3>
+        <p>How to meet people&#x27;s social needs in online interactions.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/ancient-buddhist-wisdom-for-turbulent-times.html">
+        <h3>Ancient Buddhist Wisdom for Turbulent Times</h3>
+        <p>Why Buddhist teachings suit today&#x27;s fast-paced world.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/think-like-a-rower-and-other-life-lessons-from-sports.html">
+        <h3>Think Like a Rower, and Other Life Lessons from Sports</h3>
+        <p>Why lifelong learning doesn&#x27;t stop when the workday ends.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/exploring-the-wonderland-of-child-led-learning.html">
+        <h3>Exploring the Wonderland of Child-Led Learning</h3>
+        <p>How lockdown downtime can let children follow their own curiosity.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-the-pandemic-is-accelerating-digital-transformation.html">
+        <h3>How the Pandemic is Accelerating Digital Transformation</h3>
+        <p>How the pandemic is pushing work and business further into the digital world.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/getabstract-gets-moving.html">
+        <h3>getAbstract Gets Moving</h3>
+        <p>When gyms closed during lockdown, the neighborhood joggers appeared.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/of-viruses-vulnerability-and-superheroes.html">
+        <h3>Of Viruses, Vulnerability and Superheroes</h3>
+        <p>Written in the first weeks of the pandemic: why isolation shows how much we need to reach out, and how to stay resilient.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/congress-attempt-to-curtail-presidential-war-making-powers.html">
+        <h3>Congress’ Attempt to Curtail Presidential War Making Powers</h3>
+        <p>From the Founders to 9/11: the debate over a president&#x27;s power to wage war.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-current-iran-crisis-has-been-long-in-the-making.html">
+        <h3>The Current Iran Crisis Has Been Long in the Making</h3>
+        <p>The background of the Iran crisis, and where it might go next.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-davos-manifesto-2020.html">
+        <h3>The Davos Manifesto 2020</h3>
+        <p>A call for a new era of stakeholder capitalism.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+<section class="cat" id="interviews">
+  <div class="wrap">
+    <h2>Interviews <span class="count">29</span></h2>
+    <ul class="samples">
+      <li><a class="card" href="samples/motivation-alone-doesnt-automatically-lead-to-successful-learning.html">
+        <h3>“Motivation Alone Doesn’t Automatically Lead To Successful Learning.”</h3>
+        <p>Psychology professor Daniel Willingham on what research says about getting the most out of learning.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/our-brains-simply-arent-designed-to-absorb-massive-portions-of-complex.html">
+        <h3>“Our Brains Simply Aren’t Designed to Absorb Massive Portions of Complex Information in One Sitting.”</h3>
+        <p>Jana Eicher, EdContent Lead at getAbstract, on microlearning and why getAbstract moved into it.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/opening-up-is-a-practice-not-a-one-time-activity.html">
+        <h3>“Opening Up Is a Practice, Not a One-Time Activity.”</h3>
+        <p>Executive coach Alexsys Thompson on how aligning values and behavior makes leaders and teams stronger and more resilient.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/if-you-dont-know-how-to-connect-effectively-across-cultures-you-miss-t.html">
+        <h3>“If You Don’t Know How to Connect Effectively Across Cultures, You Miss the Chance to Be Inclusive.”</h3>
+        <p>Tayo Rockson explains, step by step, how to make real progress on diversity, equity and inclusion.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/introverts-cant-compete-with-extroverts-by-copying-them.html">
+        <h3>“Introverts Can’t Compete With Extroverts by Copying Them.”</h3>
+        <p>Matthew Pollard on why introverts should stop holding back when they network.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-conventional-recruitment-process-already-discriminates-against-peo.html">
+        <h3>“The Conventional Recruitment Process Already Discriminates Against People Who Are Neurodiverse.”</h3>
+        <p>Theo Smith on why workplaces need to account for neurodiversity, in hiring and beyond.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/we-learn-better-by-doing-and-applying.html">
+        <h3>We Learn Better by Doing and Applying</h3>
+        <p>Teri Hart, author of Hardwired to Learn, on what neuroscience says about becoming a lifelong learner.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/unlock-your-greatness-by-working-on-the-hard-things.html">
+        <h3>“Unlock Your Greatness by Working on the Hard Things.”</h3>
+        <p>Michael Bungay Stanier on choosing a worthy goal and working toward it.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/you-dont-have-to-be-old-and-wise-to-do-whats-right.html">
+        <h3>“You Don’t Have to Be Old and Wise to Do What’s Right.”</h3>
+        <p>G. Richard Shell on why honest, moral behavior matters for people and organizations.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/greater-employee-engagement-ends-up-benefiting-everyone.html">
+        <h3>“Greater Employee Engagement Ends up Benefiting Everyone.”</h3>
+        <p>Why employees often know what to do, but not why their work matters.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/meditation-trains-your-mind.html">
+        <h3>“Meditation Trains Your Mind.”</h3>
+        <p>Giovanni Dienstmann on why daily meditation does more than relax you, and how it supports your goals.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-way-to-success-is-knowing-your-strengths-and-using-them.html">
+        <h3>“The Way to Success Is Knowing Your Strengths and Using Them.”</h3>
+        <p>Can hybrid work help more women move into leadership?</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/stress-is-not-the-enemy.html">
+        <h3>“Stress Is Not the Enemy”</h3>
+        <p>Health educator Richard Sutton on science-backed ways to stay resilient under constant stress.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/well-being-doesnt-just-mean-switching-off-it-is-about-how-you-burn-you.html">
+        <h3>“Well-Being Doesn’t Just Mean Switching Off. It Is About How You Burn Your Light.”</h3>
+        <p>Nicolai Chen Nielsen and Nicolai Tillisch on making ambition work for you.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/you-must-make-it-clear-that-you-really-want-peoples-ideas.html">
+        <h3>“You Must Make It Clear That You Really Want People’s Ideas.”</h3>
+        <p>Karin Hurt and David Dye on building a culture where people speak up.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/we-need-to-relearn-how-to-build-authentic-relationships.html">
+        <h3>“We Need to Relearn How to Build Authentic Relationships.”</h3>
+        <p>Leadership coach Maya Hu-Chan on an ancient Chinese concept for building human skills in diverse teams.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/mindfulness-is-a-lifestyle.html">
+        <h3>“Mindfulness Is a Lifestyle.”</h3>
+        <p>Psychologist Audrey Tang on how small mindfulness habits at work add up.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/agility-is-based-on-human-skills.html">
+        <h3>“Agility Is Based on Human Skills.”</h3>
+        <p>Barbara Jamelli-Sefchik on giving people time to build resilience and agility.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/virtual-learning-is-a-great-equalizer.html">
+        <h3>“Virtual Learning Is a Great Equalizer.”</h3>
+        <p>Blended learning pioneer Jennifer Hofmann on what changed when COVID-19 pushed learning online.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/people-thoroughly-underestimate-the-importance-of-body-language-in-vir.html">
+        <h3>“People Thoroughly Underestimate the Importance of Body Language in Virtual Communication.”</h3>
+        <p>Communication expert Richard Newman on holding an online audience&#x27;s attention.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/hybrid-work-structures-are-here-to-stay.html">
+        <h3>“Hybrid Work Structures Are Here to Stay”</h3>
+        <p>Phil Simon on underused collaboration tools that make work more transparent and efficient.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/technology-is-not-the-real-problem-here.html">
+        <h3>“Technology Is Not the Real Problem Here.”</h3>
+        <p>Karen Sobel Lojeski on measuring and reducing virtual distance in organizations.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/up-is-just-one-way-to-grow.html">
+        <h3>“Up Is Just One Way to Grow.”</h3>
+        <p>Beverly Kaye on why keeping talent matters as much as hiring it.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/experience-tells-people-what-you-did-your-character-tells-people-where.html">
+        <h3>“Experience Tells People What You Did. Your Character Tells People Where You’re Going.”</h3>
+        <p>Lessons from US Special Operations on why the right teammates matter.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-focus-is-enough-rather-than-more.html">
+        <h3>“The Focus is ‘Enough’ Rather Than ‘More’”</h3>
+        <p>Rob Dietz on why endless growth and consumption don&#x27;t serve society.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/education-ministries-across-latin-america-have-been-quite-creative.html">
+        <h3>“Education Ministries Across Latin America Have Been Quite Creative.”</h3>
+        <p>How pandemic-era digital teaching tools could help with learning loss and literacy.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-world-post-pandemic-its-not-going-to-be-what-you-expect.html">
+        <h3>The World Post-Pandemic? It’s Not Going To Be What You Expect.</h3>
+        <p>Paolo Gallo questions whether the world will settle into a new normal after COVID-19.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/its-up-to-the-users-to-advocate-for-change.html">
+        <h3>“It’s Up to the Users to Advocate for Change”</h3>
+        <p>Brian Solis on why users should demand technology that supports a healthier relationship with it.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/people-who-dont-feel-respected-will-not-want-to-show-up-every-day.html">
+        <h3>“People Who Don’t Feel Respected Will Not Want to Show Up Every Day”</h3>
+        <p>Crystal Kadakia on attracting millennial talent.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+<section class="cat" id="how-to-guides">
+  <div class="wrap">
+    <h2>How-to Guides <span class="count">17</span></h2>
+    <ul class="samples">
+      <li><a class="card" href="samples/how-to-put-knowledge-into-action.html">
+        <h3>How to Put Knowledge into Action</h3>
+        <p>Best practices for closing the gap between knowing something and actually doing it.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-engage-older-employees-in-learning-initiatives.html">
+        <h3>How to Engage Older Employees in Learning Initiatives</h3>
+        <p>Why learning boosts engagement at any age, and how to get employees over 50 to join training programs.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-reassure-your-team.html">
+        <h3>How to Reassure Your Team</h3>
+        <p>Eight steps for easing panic and showing a way forward when technology changes faster than people can follow.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/making-the-most-of-in-person-team-gatherings.html">
+        <h3>Making the Most of In-Person Team Gatherings</h3>
+        <p>How to get the most out of the rare days when the whole team is in one place.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-coach-your-employees.html">
+        <h3>How to Coach Your Employees</h3>
+        <p>Six practices to start coaching, for leaders at any level.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-offer-effective-feedback.html">
+        <h3>How to Offer Effective Feedback</h3>
+        <p>Why constructive, compassionate feedback helps learning cultures thrive.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-run-effective-meetings.html">
+        <h3>How to Run Effective Meetings</h3>
+        <p>Why meetings don&#x27;t have to be a necessary evil.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-use-questions-as-a-coaching-tool.html">
+        <h3>How to Use Questions as a Coaching Tool</h3>
+        <p>How good questions help people find their own answers.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-give-back.html">
+        <h3>How to Give Back</h3>
+        <p>Building corporate social responsibility from the inside out.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-transition-to-a-hybrid-work-model.html">
+        <h3>How to Transition to a Hybrid Work Model</h3>
+        <p>How to plan and organize location-flexible work so it actually succeeds.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-set-the-parameters-for-inclusion.html">
+        <h3>How to Set the Parameters for Inclusion</h3>
+        <p>Why top-down changes often do more for inclusion than trying to change individual mindsets.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-structure-your-day.html">
+        <h3>How to Structure Your Day</h3>
+        <p>How blocking time for what matters keeps life balanced and a career on track.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-move-out-of-stress-paralysis.html">
+        <h3>How to Move Out of Stress-Paralysis</h3>
+        <p>How acute stress triggers the fight-or-flight response, and small steps to regain control.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-lead-with-emotional-intelligence.html">
+        <h3>How to Lead with Emotional Intelligence</h3>
+        <p>Staying calm through disruption, fostering inclusion and bringing out the best in people.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/make-virtual-training-effective.html">
+        <h3>Make Virtual Training Effective</h3>
+        <p>How moving training online can work well, if it&#x27;s done right.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/how-to-motivate-the-people-you-lead.html">
+        <h3>How to Motivate the People You Lead</h3>
+        <p>Common myths about motivation, examined and corrected.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/kick-off-your-staycation-the-right-way.html">
+        <h3>Kick Off Your Staycation – the Right Way</h3>
+        <p>How to make the most of a summer staycation and come back refreshed.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+<section class="cat" id="classic-advice">
+  <div class="wrap">
+    <h2>Classic Advice <span class="count">10</span></h2>
+    <ul class="samples">
+      <li><a class="card" href="samples/understanding-your-terrain-is-half-the-battle.html">
+        <h3>Understanding Your Terrain Is Half the Battle</h3>
+        <p>Three life lessons from Sun Tzu&#x27;s The Art of War, read for today&#x27;s business world.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/perseverance-is-its-own-reward.html">
+        <h3>Perseverance Is Its Own Reward</h3>
+        <p>Hemingway&#x27;s The Old Man and the Sea as a case for not giving up.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/the-80-20-principle-or-less-is-more.html">
+        <h3>The 80/20 Principle, Or: Less Is More</h3>
+        <p>How the Pareto principle plays out across many areas of life.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/on-new-beginnings.html">
+        <h3>On New Beginnings</h3>
+        <p>Dickens&#x27;s A Christmas Carol as proof that it&#x27;s never too late to start over.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/true-optimists-believe-in-progress-not-perfection.html">
+        <h3>True Optimists Believe in Progress, Not Perfection</h3>
+        <p>Voltaire&#x27;s Candide and what happens when optimism goes too far.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/beware-of-what-youre-chasing.html">
+        <h3>Beware of What You’re Chasing!</h3>
+        <p>Melville&#x27;s Moby Dick and the dangers of single-minded obsession.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/foregoing-comfort-for-adventure.html">
+        <h3>Foregoing Comfort for Adventure</h3>
+        <p>Lessons from Homer&#x27;s Iliad on accepting fate and striving for something lasting.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/a-wake-up-call-for-change.html">
+        <h3>A Wake-Up Call for Change</h3>
+        <p>Upton Sinclair&#x27;s The Jungle and why exposing the facts is the first step to change.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/roll-off-your-couch-roll-up-your-sleeves-and-get-rolling.html">
+        <h3>Roll off Your Couch, Roll Up Your Sleeves and Get Rolling</h3>
+        <p>Albert Camus&#x27;s The Plague as a call to act instead of giving up.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/wisdom-lies-in-the-details.html">
+        <h3>Wisdom Lies in the Details</h3>
+        <p>Marcel Proust&#x27;s In Search of Lost Time and the art of slowing down to find meaning.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+<section class="cat" id="author-profiles">
+  <div class="wrap">
+    <h2>Author Profiles <span class="count">6</span></h2>
+    <ul class="samples">
+      <li><a class="card" href="samples/ryan-holiday.html">
+        <h3>Ryan Holiday</h3>
+        <p>An author profile: Stoicism as a self-help strategy.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/christine-porath.html">
+        <h3>Christine Porath</h3>
+        <p>An author profile: why being nice pays off at work.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/guy-winch.html">
+        <h3>Guy Winch</h3>
+        <p>An author profile: emotional first aid and lasting psychological health.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/daniel-h-pink.html">
+        <h3>Daniel H. Pink</h3>
+        <p>An author profile: the gap between what science knows and what organizations do.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/susan-cain.html">
+        <h3>Susan Cain</h3>
+        <p>An author profile: the hidden strengths of introverts.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/kelly-mcgonigal.html">
+        <h3>Kelly McGonigal</h3>
+        <p>An author profile: a new view of stress, willpower and movement.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+<section class="cat" id="reading-lists">
+  <div class="wrap">
+    <h2>Reading Lists <span class="count">11</span></h2>
+    <ul class="samples">
+      <li><a class="card" href="samples/the-quiet-power-of-introverts.html">
+        <h3>The Quiet Power of Introverts</h3>
+        <p>Why teams work best with a mix of introverts and extroverts, and why the difference belongs in any conversation about diversity.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/balance-blend-or-integrate-how-does-work-fit-into-your-life.html">
+        <h3>Balance, Blend or Integrate: How Does Work Fit Into Your Life?</h3>
+        <p>Five guiding questions and reading tips for deciding how work should fit into your life.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/interview-highlights-2022.html">
+        <h3>Interview Highlights 2022</h3>
+        <p>The Journal team&#x27;s personal highlights from a year of author interviews.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/speaking-out-about-quiet-quitting.html">
+        <h3>Speaking Out About Quiet Quitting</h3>
+        <p>Where not caring ends and caring more about yourself begins: a look behind the quiet quitting trend.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/leadership-advice-for-the-heart-mind-and-soul.html">
+        <h3>Leadership Advice for the Heart, Mind and Soul</h3>
+        <p>Growing as a leader takes inspiration as well as practical advice.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/interview-highlights-2021.html">
+        <h3>Interview Highlights 2021</h3>
+        <p>The Journal team&#x27;s personal book recommendations from a year of interviews.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/hands-on-advice.html">
+        <h3>Hands-on Advice</h3>
+        <p>A curated list of getAbstract&#x27;s most practical summaries for specific challenges.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/a-book-genre-that-has-it-all.html">
+        <h3>A Book Genre That Has It All</h3>
+        <p>Why well-told life stories entertain, teach and inspire at the same time.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/a-year-in-interviews-part-ii.html">
+        <h3>A Year in Interviews: Part II</h3>
+        <p>Insights from a year of conversations with authors and thought leaders.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/a-year-in-interviews-part-i.html">
+        <h3>A Year in Interviews: Part I</h3>
+        <p>Insights from a year of conversations with authors and thought leaders.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/most-useful-summaries-2020.html">
+        <h3>Most Useful Summaries 2020</h3>
+        <p>The year&#x27;s most useful summaries, and why.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+<section class="cat" id="event-recaps">
+  <div class="wrap">
+    <h2>Event Recaps <span class="count">8</span></h2>
+    <ul class="samples">
+      <li><a class="card" href="samples/sixth-global-l-d-knowledge-forum-wrap-up.html">
+        <h3>Sixth Global L&amp;D Knowledge Forum Wrap-Up</h3>
+        <p>The key takeaways from getAbstract&#x27;s sixth Global L&amp;D Knowledge Forum, for everyone who couldn&#x27;t attend.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/getabstract-campaign-offers-expert-insights-into-the-future-of-ai.html">
+        <h3>getAbstract Campaign Offers Expert Insights into the Future of AI</h3>
+        <p>A recap of getAbstract&#x27;s ten-week #getAI campaign and its closing webinar on the real-world impact of AI.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/fifth-global-l-d-knowledge-forum-wrap-up.html">
+        <h3>Fifth Global L&amp;D Knowledge Forum Wrap-Up</h3>
+        <p>The key takeaways from a forum on building a truly inclusive learning and work culture.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/fourth-global-l-d-knowledge-forum-wrap-up.html">
+        <h3>Fourth Global L&amp;D Knowledge Forum Wrap-Up</h3>
+        <p>The key takeaways from getAbstract&#x27;s fourth Global L&amp;D Knowledge Forum.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/third-global-l-d-knowledge-forum-wrap-up.html">
+        <h3>Third Global L&amp;D Knowledge Forum Wrap-Up</h3>
+        <p>The key takeaways from getAbstract&#x27;s third Global L&amp;D Knowledge Forum.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/second-global-l-d-knowledge-forum-wrap-up.html">
+        <h3>Second Global L&amp;D Knowledge Forum Wrap-Up</h3>
+        <p>The key takeaways from getAbstract&#x27;s second Global L&amp;D Knowledge Forum.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/first-global-l-d-knowledge-forum-wrap-up.html">
+        <h3>First Global L&amp;D Knowledge Forum Wrap-Up</h3>
+        <p>How learning and development can help companies recover from the pandemic.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+      <li><a class="card" href="samples/panel-discussion-agility-authenticity-and-accelerated-change-in-the-er.html">
+        <h3>Panel Discussion: Agility, Authenticity and Accelerated Change in the Era of COVID-19</h3>
+        <p>Learning and development experts on the new normal after COVID-19.</p>
+        <span class="more">Read more →</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="name">Sara Küpfer</span>
+    <ul>
+      <li><a href="index.html#guide">About me</a></li>
+      <li><a href="writing.html">Writing samples</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="legal.html">Legal</a></li>
+    </ul>
+    <a class="li" href="https://www.linkedin.com/in/sarakupfer/" target="_blank" rel="noopener" aria-label="Sara Küpfer on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>
